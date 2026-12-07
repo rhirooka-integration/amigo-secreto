@@ -121,7 +121,7 @@
 <footer>feito com ❤️ (e um pouco de magia de natal) · os nomes sorteados ficam criptografados, nem o Papai Noel vê a lista inteira</footer>
 
 <script>
-const DATA = [{"n":"rafael","salt":"Py8xN/Vur+5CxL1YCfw8gQ==","iv":"CEvp+y9y9MD8lqr2","ct":"8qbBQZGOpgxGIZq593YL/LFfxOcadFnH"},{"n":"fernanda pereira","salt":"vJjRuHhiFqGzp9mqgwFPhw==","iv":"1RkH0KdsPN6RYxTX","ct":"OWSDfTPdW1sUGRsfKukww5NF8nUB8LkY"},{"n":"fernanda hirooka","salt":"jqY/XQX/lcraFsqDfH2f7Q==","iv":"UbFiFPmUh3fa44CL","ct":"aw9porEL9FFAl6Iy+ZFqcfOoyN+TpmohLpjWrySIxg0="},{"n":"creusa","salt":"lGME/hwas9xh0nIgQPsPqw==","iv":"JzDHJ3mqGbkYM4VC","ct":"Spmxu8d69jBY0aug046pEP3h4x4VaUBcQJK39fUgGKU="},{"n":"nei","salt":"f90y33RQH8AEL1AqdD1MEg==","iv":"+RaR276QZvlogiUY","ct":"v/lZzGZIoNUgqGX8cQAqJ0RuvnEwrlA="},{"n":"adriano","salt":"xc3LKbCP/xHbkgggE6XVZA==","iv":"uGpw0xVl4//hPNAa","ct":"/RrCUkf7XDaBqyXJeK1bRsa13Q=="},{"n":"fernando","salt":"djIzvuqfRvLMGFbmkpfh1w==","iv":"yS9nXtQmok+ofkkG","ct":"7ZSft41P3IAjRN3s9kWk+I2P6G2jOw=="},{"n":"giovanna","salt":"DuaoBITlc5zV8BM42XYB+Q==","iv":"mMIFOQBR63f11K6h","ct":"GOLqhVYaquwcMiEhMzK6RNE49wuwG6Q="},{"n":"luis","salt":"TlS74XhLy7ZGgOGTzbm4dQ==","iv":"7aVTasQiIPqtRrmb","ct":"62HV4FggOgLhxW8txoJqefEJHFqY3A=="},{"n":"claudia","salt":"7wpLagDkuwFp7W6jevOkWg==","iv":"uLET4ACfpYBMo+EQ","ct":"d5J3FYTdXmEbxswaj2tMKkFqz68="}];
+const DATA = [{"n": "rafael", "salt": "Py8xN/Vur+5CxL1YCfw8gQ==", "iv": "CEvp+y9y9MD8lqr2", "ct": "8qbBQZGOpgxGIZq593YL/LFfxOcadFnH", "t": "eccbeca8"}, {"n": "fernanda pereira", "salt": "vJjRuHhiFqGzp9mqgwFPhw==", "iv": "1RkH0KdsPN6RYxTX", "ct": "OWSDfTPdW1sUGRsfKukww5NF8nUB8LkY", "t": "b6a64468"}, {"n": "fernanda hirooka", "salt": "jqY/XQX/lcraFsqDfH2f7Q==", "iv": "UbFiFPmUh3fa44CL", "ct": "aw9porEL9FFAl6Iy+ZFqcfOoyN+TpmohLpjWrySIxg0=", "t": "4e3a2481"}, {"n": "creusa", "salt": "lGME/hwas9xh0nIgQPsPqw==", "iv": "JzDHJ3mqGbkYM4VC", "ct": "Spmxu8d69jBY0aug046pEP3h4x4VaUBcQJK39fUgGKU=", "t": "a23669cc"}, {"n": "nei", "salt": "f90y33RQH8AEL1AqdD1MEg==", "iv": "+RaR276QZvlogiUY", "ct": "v/lZzGZIoNUgqGX8cQAqJ0RuvnEwrlA=", "t": "5bd61c04"}, {"n": "adriano", "salt": "xc3LKbCP/xHbkgggE6XVZA==", "iv": "uGpw0xVl4//hPNAa", "ct": "/RrCUkf7XDaBqyXJeK1bRsa13Q==", "t": "1e7caec3"}, {"n": "fernando", "salt": "djIzvuqfRvLMGFbmkpfh1w==", "iv": "yS9nXtQmok+ofkkG", "ct": "7ZSft41P3IAjRN3s9kWk+I2P6G2jOw==", "t": "d31cf5d0"}, {"n": "giovanna", "salt": "DuaoBITlc5zV8BM42XYB+Q==", "iv": "mMIFOQBR63f11K6h", "ct": "GOLqhVYaquwcMiEhMzK6RNE49wuwG6Q=", "t": "129672f2"}, {"n": "luis", "salt": "TlS74XhLy7ZGgOGTzbm4dQ==", "iv": "7aVTasQiIPqtRrmb", "ct": "62HV4FggOgLhxW8txoJqefEJHFqY3A==", "t": "a6909f4c"}, {"n": "claudia", "salt": "7wpLagDkuwFp7W6jevOkWg==", "iv": "uLET4ACfpYBMo+EQ", "ct": "d5J3FYTdXmEbxswaj2tMKkFqz68=", "t": "f5819dc1"}];
 
 // snowflakes
 (function(){
@@ -136,16 +136,20 @@ const DATA = [{"n":"rafael","salt":"Py8xN/Vur+5CxL1YCfw8gQ==","iv":"CEvp+y9y9MD8
   }
 })();
 
-// link individual: ?p=Nome trava o nome
+// link individual: ?p=<código> identifica a pessoa
 (function(){
-  const p=new URLSearchParams(location.search).get('p');
-  if(p){
-    document.getElementById('hello').textContent='Oi, '+p.replace(/\b\w/g,c=>c.toUpperCase())+'! 🎅';
-    document.getElementById('hello').style.display='block';
-    document.getElementById('namefield').style.display='none';
-    document.getElementById('name').value=p;
-    document.getElementById('pin').focus();
+  const p=(new URLSearchParams(location.search).get('p')||'').trim();
+  if(!p) return;
+  const e=DATA.find(x=>x.t===p);
+  if(!e){
+    document.getElementById('err').textContent='Link inválido. Pede o link certinho pro organizador 🙂';
+    return;
   }
+  document.getElementById('hello').textContent='Oi, '+e.n.replace(/\b\w/g,c=>c.toUpperCase())+'! 🎅';
+  document.getElementById('hello').style.display='block';
+  document.getElementById('namefield').style.display='none';
+  document.getElementById('name').value=e.n;
+  document.getElementById('pin').focus();
 })();
 
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
