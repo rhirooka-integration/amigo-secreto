@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amigo Secreto 🎄 Natal 2026</title>
+<style>
+  :root{
+    --paper:#fdf8ef; --red:#c0392b; --red2:#e74c3c; --green:#1e7a46; --green2:#27ae60;
+    --gold:#c9a227; --ink:#3a2e22;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif}
+  body{
+    background:var(--paper);
+    background-image:radial-gradient(circle at 20% 10%, #fff3d6 0, transparent 40%),
+                     radial-gradient(circle at 85% 90%, #fdeaea 0, transparent 45%);
+    min-height:100vh;color:var(--ink);display:flex;flex-direction:column;align-items:center;
+    overflow-x:hidden;
+  }
+  .garland{width:100%;max-width:900px;height:auto;display:block}
+  .bulb{animation:twinkle 1.6s infinite ease-in-out}
+  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+  main{width:100%;max-width:460px;padding:0 20px 60px;text-align:center}
+  h1{font-size:2rem;color:var(--red);letter-spacing:.5px;margin:6px 0 2px}
+  .sub{color:var(--green);font-style:italic;margin-bottom:24px;font-size:.95rem}
+  .card{
+    background:#fffdf8;border:2px solid var(--gold);border-radius:18px;
+    box-shadow:0 8px 24px rgba(192,57,43,.10);padding:28px 22px;position:relative;
+  }
+  .card svg.deco{position:absolute;width:44px;height:44px}
+  .deco.tl{top:-14px;left:-14px}.deco.tr{top:-14px;right:-14px}
+  label{display:block;text-align:left;font-size:.85rem;font-weight:bold;color:var(--green);margin:14px 0 6px}
+  input{
+    width:100%;padding:12px 14px;border:2px solid #e8dcc3;border-radius:12px;font-size:1rem;
+    background:#fff;color:var(--ink);outline:none;transition:border-color .2s;
+  }
+  input:focus{border-color:var(--green2)}
+  button{
+    margin-top:20px;width:100%;padding:14px;border:none;border-radius:12px;cursor:pointer;
+    background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-size:1.05rem;font-weight:bold;
+    box-shadow:0 4px 14px rgba(192,57,43,.35);transition:transform .15s;
+  }
+  button:hover{transform:translateY(-2px)}
+  .err{color:var(--red);font-size:.85rem;margin-top:12px;min-height:1.2em}
+  .reveal{display:none;margin-top:8px}
+  .reveal.show{display:block;animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+  .giftbox{width:120px;height:120px;margin:6px auto 4px}
+  .resultname{
+    font-size:1.9rem;color:var(--green);font-weight:bold;margin:10px 0 4px;
+    text-shadow:0 2px 0 #eafaf0;
+  }
+  .hint{font-size:.85rem;color:#8a7a63;font-style:italic}
+  footer{margin-top:auto;padding:18px;font-size:.75rem;color:#a08b6d}
+  .snow{position:fixed;top:-10px;color:#bcd6e8;pointer-events:none;animation:fall linear infinite;z-index:0}
+  @keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<!-- garland of lights -->
+<svg class="garland" viewBox="0 0 900 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0 8 Q 112 55 225 18 T 450 18 T 675 18 T 900 8" fill="none" stroke="#1e7a46" stroke-width="3"/>
+  <g id="bulbs"></g>
+  <script>
+    (function(){
+      const colors=['#e74c3c','#f1c40f','#27ae60','#3498db','#e67e22'];
+      const g=document.getElementById('bulbs');const NS='http://www.w3.org/2000/svg';
+      for(let i=0;i<15;i++){
+        const t=i/14;const x=10+t*880;
+        const y=8+Math.abs(Math.sin(t*Math.PI*4))*38*(1-Math.abs(t-0.5)*0.4);
+        const c=document.createElementNS(NS,'circle');
+        c.setAttribute('cx',x);c.setAttribute('cy',y+8);c.setAttribute('r',7);
+        c.setAttribute('fill',colors[i%5]);c.setAttribute('class','bulb');
+        c.style.animationDelay=(i*0.13)+'s';g.appendChild(c);
+      }
+    })();
+  </script>
+</svg>
+
+<main>
+  <h1>🎄 Amigo Secreto 🎄</h1>
+  <p class="sub">Natal em família — revelação dia 24/12</p>
+
+  <div class="card">
+    <svg class="deco tl" viewBox="0 0 64 64"><path d="M32 6 L40 24 L58 24 L44 36 L50 54 L32 43 L14 54 L20 36 L6 24 L24 24 Z" fill="#c9a227"/></svg>
+    <svg class="deco tr" viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#c0392b"/><rect x="26" y="6" width="12" height="8" rx="2" fill="#c9a227"/><path d="M14 34 h36" stroke="#e8b4a8" stroke-width="3" opacity=".6"/></svg>
+
+    <div id="form">
+      <svg viewBox="0 0 64 90" width="70" height="98" style="margin-bottom:6px">
+        <path d="M32 4 L14 30 h10 L10 52 h12 L8 72 h48 L42 52 h12 L40 30 h10 Z" fill="#1e7a46"/>
+        <rect x="27" y="72" width="10" height="12" fill="#7a4a21"/>
+        <circle cx="32" cy="4" r="4" fill="#f1c40f"/>
+        <circle cx="26" cy="34" r="3" fill="#e74c3c"/><circle cx="38" cy="46" r="3" fill="#f1c40f"/>
+        <circle cx="30" cy="60" r="3" fill="#e8ecf1"/><circle cx="36" cy="24" r="2.5" fill="#e74c3c"/>
+      </svg>
+      <label for="name">Seu nome (como está na lista)</label>
+      <input id="name" type="text" placeholder="ex.: Maria Silva" autocomplete="off">
+      <label for="pin">Sua senha de 6 dígitos</label>
+      <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
+      <button onclick="revelar()">Revelar meu amigo secreto 🎁</button>
+      <div class="err" id="err"></div>
+    </div>
+
+    <div class="reveal" id="reveal">
+      <svg class="giftbox" viewBox="0 0 120 120">
+        <rect x="20" y="50" width="80" height="55" rx="6" fill="#c0392b"/>
+        <rect x="14" y="36" width="92" height="18" rx="5" fill="#e74c3c"/>
+        <rect x="54" y="36" width="12" height="69" fill="#f1c40f"/>
+        <path d="M60 36 C 44 20 30 26 38 34 C 44 40 54 38 60 36 C 66 38 76 40 82 34 C 90 26 76 20 60 36 Z" fill="#f1c40f"/>
+      </svg>
+      <p class="hint">Você tirou...</p>
+      <div class="resultname" id="result"></div>
+      <p class="hint">🤫 conta pra ninguém! A revelação é dia 24/12.</p>
+    </div>
+  </div>
+</main>
+
+<footer>feito com ❤️ (e um pouco de magia de natal) · os nomes sorteados ficam criptografados, nem o Papai Noel vê a lista inteira</footer>
+
+<script>
+const DATA = [{"n":"rafael","salt":"Py8xN/Vur+5CxL1YCfw8gQ==","iv":"CEvp+y9y9MD8lqr2","ct":"8qbBQZGOpgxGIZq593YL/LFfxOcadFnH"},{"n":"fernanda pereira","salt":"vJjRuHhiFqGzp9mqgwFPhw==","iv":"1RkH0KdsPN6RYxTX","ct":"OWSDfTPdW1sUGRsfKukww5NF8nUB8LkY"},{"n":"fernanda hirooka","salt":"jqY/XQX/lcraFsqDfH2f7Q==","iv":"UbFiFPmUh3fa44CL","ct":"aw9porEL9FFAl6Iy+ZFqcfOoyN+TpmohLpjWrySIxg0="},{"n":"creusa","salt":"lGME/hwas9xh0nIgQPsPqw==","iv":"JzDHJ3mqGbkYM4VC","ct":"Spmxu8d69jBY0aug046pEP3h4x4VaUBcQJK39fUgGKU="},{"n":"nei","salt":"f90y33RQH8AEL1AqdD1MEg==","iv":"+RaR276QZvlogiUY","ct":"v/lZzGZIoNUgqGX8cQAqJ0RuvnEwrlA="},{"n":"adriano","salt":"xc3LKbCP/xHbkgggE6XVZA==","iv":"uGpw0xVl4//hPNAa","ct":"/RrCUkf7XDaBqyXJeK1bRsa13Q=="},{"n":"fernando","salt":"djIzvuqfRvLMGFbmkpfh1w==","iv":"yS9nXtQmok+ofkkG","ct":"7ZSft41P3IAjRN3s9kWk+I2P6G2jOw=="},{"n":"giovanna","salt":"DuaoBITlc5zV8BM42XYB+Q==","iv":"mMIFOQBR63f11K6h","ct":"GOLqhVYaquwcMiEhMzK6RNE49wuwG6Q="},{"n":"luis","salt":"TlS74XhLy7ZGgOGTzbm4dQ==","iv":"7aVTasQiIPqtRrmb","ct":"62HV4FggOgLhxW8txoJqefEJHFqY3A=="},{"n":"claudia","salt":"7wpLagDkuwFp7W6jevOkWg==","iv":"uLET4ACfpYBMo+EQ","ct":"d5J3FYTdXmEbxswaj2tMKkFqz68="}];
+
+// snowflakes
+(function(){
+  for(let i=0;i<26;i++){
+    const s=document.createElement('div');s.className='snow';s.textContent='❄';
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(8+Math.random()*14)+'px';
+    s.style.opacity=.35+Math.random()*.45;
+    s.style.animationDuration=(7+Math.random()*9)+'s';
+    s.style.animationDelay=(-Math.random()*12)+'s';
+    document.body.appendChild(s);
+  }
+})();
+
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+const b64d = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+
+async function revelar(){
+  const err=document.getElementById('err');
+  err.textContent='';
+  const name=document.getElementById('name').value;
+  const pin=document.getElementById('pin').value.trim();
+  const e = DATA.find(x=>norm(x.n)===norm(name));
+  if(!e){ err.textContent='Nome não encontrado. Escreve igualzinho tá na lista 🙂'; return; }
+  if(!/^\d{6}$/.test(pin)){ err.textContent='A senha tem 6 dígitos.'; return; }
+  try{
+    const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(e.n)+':'+pin),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(e.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(e.iv)},key,b64d(e.ct));
+    const nome=new TextDecoder().decode(pt);
+    document.getElementById('form').style.display='none';
+    document.getElementById('result').textContent=nome.replace(/\b\w/g,c=>c.toUpperCase());
+    document.getElementById('reveal').classList.add('show');
+  }catch(_){
+    err.textContent='Senha incorreta. Confere aí 👀';
+  }
+}
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')revelar()});
+document.getElementById('name').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('pin').focus()});
+</script>
+</body>
+</html>
