@@ -93,8 +93,11 @@
         <circle cx="26" cy="34" r="3" fill="#e74c3c"/><circle cx="38" cy="46" r="3" fill="#f1c40f"/>
         <circle cx="30" cy="60" r="3" fill="#e8ecf1"/><circle cx="36" cy="24" r="2.5" fill="#e74c3c"/>
       </svg>
-      <label for="name">Seu nome (como está na lista)</label>
-      <input id="name" type="text" placeholder="ex.: Maria Silva" autocomplete="off">
+      <div id="hello" style="display:none;font-size:1.15rem;color:var(--green);font-weight:bold;margin-bottom:4px"></div>
+      <div id="namefield">
+        <label for="name">Seu nome (como está na lista)</label>
+        <input id="name" type="text" placeholder="ex.: Maria Silva" autocomplete="off">
+      </div>
       <label for="pin">Sua senha de 6 dígitos</label>
       <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
       <button onclick="revelar()">Revelar meu amigo secreto 🎁</button>
@@ -130,6 +133,18 @@ const DATA = [{"n":"rafael","salt":"Py8xN/Vur+5CxL1YCfw8gQ==","iv":"CEvp+y9y9MD8
     s.style.animationDuration=(7+Math.random()*9)+'s';
     s.style.animationDelay=(-Math.random()*12)+'s';
     document.body.appendChild(s);
+  }
+})();
+
+// link individual: ?p=Nome trava o nome
+(function(){
+  const p=new URLSearchParams(location.search).get('p');
+  if(p){
+    document.getElementById('hello').textContent='Oi, '+p.replace(/\b\w/g,c=>c.toUpperCase())+'! 🎅';
+    document.getElementById('hello').style.display='block';
+    document.getElementById('namefield').style.display='none';
+    document.getElementById('name').value=p;
+    document.getElementById('pin').focus();
   }
 })();
 
