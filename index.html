@@ -93,14 +93,8 @@
         <circle cx="26" cy="34" r="3" fill="#e74c3c"/><circle cx="38" cy="46" r="3" fill="#f1c40f"/>
         <circle cx="30" cy="60" r="3" fill="#e8ecf1"/><circle cx="36" cy="24" r="2.5" fill="#e74c3c"/>
       </svg>
-      <div id="hello" style="display:none;font-size:1.15rem;color:var(--green);font-weight:bold;margin-bottom:4px"></div>
-      <div id="namefield">
-        <label for="name">Seu nome (como está na lista)</label>
-        <input id="name" type="text" placeholder="ex.: Maria Silva" autocomplete="off">
-      </div>
-      <label for="pin">Sua senha de 6 dígitos</label>
-      <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
-      <button onclick="revelar()">Revelar meu amigo secreto 🎁</button>
+      <div id="hello" style="font-size:1.3rem;color:var(--green);font-weight:bold;margin-bottom:10px"></div>
+      <button id="openbtn" style="font-size:1.25rem;padding:18px" onclick="revelar()">Abrir meu amigo secreto 🎁</button>
       <div class="err" id="err"></div>
     </div>
 
@@ -121,7 +115,7 @@
 <footer>feito com ❤️ (e um pouco de magia de natal) · os nomes sorteados ficam criptografados, nem o Papai Noel vê a lista inteira</footer>
 
 <script>
-const DATA = [{"n": "rafael", "salt": "Py8xN/Vur+5CxL1YCfw8gQ==", "iv": "CEvp+y9y9MD8lqr2", "ct": "8qbBQZGOpgxGIZq593YL/LFfxOcadFnH", "t": "eccbeca8"}, {"n": "fernanda pereira", "salt": "vJjRuHhiFqGzp9mqgwFPhw==", "iv": "1RkH0KdsPN6RYxTX", "ct": "OWSDfTPdW1sUGRsfKukww5NF8nUB8LkY", "t": "b6a64468"}, {"n": "fernanda hirooka", "salt": "jqY/XQX/lcraFsqDfH2f7Q==", "iv": "UbFiFPmUh3fa44CL", "ct": "aw9porEL9FFAl6Iy+ZFqcfOoyN+TpmohLpjWrySIxg0=", "t": "4e3a2481"}, {"n": "creusa", "salt": "lGME/hwas9xh0nIgQPsPqw==", "iv": "JzDHJ3mqGbkYM4VC", "ct": "Spmxu8d69jBY0aug046pEP3h4x4VaUBcQJK39fUgGKU=", "t": "a23669cc"}, {"n": "nei", "salt": "f90y33RQH8AEL1AqdD1MEg==", "iv": "+RaR276QZvlogiUY", "ct": "v/lZzGZIoNUgqGX8cQAqJ0RuvnEwrlA=", "t": "5bd61c04"}, {"n": "adriano", "salt": "xc3LKbCP/xHbkgggE6XVZA==", "iv": "uGpw0xVl4//hPNAa", "ct": "/RrCUkf7XDaBqyXJeK1bRsa13Q==", "t": "1e7caec3"}, {"n": "fernando", "salt": "djIzvuqfRvLMGFbmkpfh1w==", "iv": "yS9nXtQmok+ofkkG", "ct": "7ZSft41P3IAjRN3s9kWk+I2P6G2jOw==", "t": "d31cf5d0"}, {"n": "giovanna", "salt": "DuaoBITlc5zV8BM42XYB+Q==", "iv": "mMIFOQBR63f11K6h", "ct": "GOLqhVYaquwcMiEhMzK6RNE49wuwG6Q=", "t": "129672f2"}, {"n": "luis", "salt": "TlS74XhLy7ZGgOGTzbm4dQ==", "iv": "7aVTasQiIPqtRrmb", "ct": "62HV4FggOgLhxW8txoJqefEJHFqY3A==", "t": "a6909f4c"}, {"n": "claudia", "salt": "7wpLagDkuwFp7W6jevOkWg==", "iv": "uLET4ACfpYBMo+EQ", "ct": "d5J3FYTdXmEbxswaj2tMKkFqz68=", "t": "f5819dc1"}];
+const DATA = [{"t":"eccbeca8","n":"rafael","iv":"ByR_MOYjQrCB4R3T","ct":"NZ-kQkbkuw1cqQqq29UieTkylBJDt6PR"},{"t":"b6a64468","n":"fernanda pereira","iv":"-QVMrLx6S6xpm23S","ct":"rgbZztsoX1Aki7h4KFb702SMB3DYfgIt"},{"t":"4e3a2481","n":"fernanda hirooka","iv":"mFYMN32Vq0WQ4hN1","ct":"LUGjRyx60qC7yfrSLrvOgE_DrIGpbds1Au2HxdwjaGo"},{"t":"a23669cc","n":"creusa","iv":"zFWB-r39HhuB1IIE","ct":"6G5D8yjMnAsKfd5tXOJVHiwQ1qqNuC9bgM80xTEfuOY"},{"t":"5bd61c04","n":"nei","iv":"bndDzSJEHjKKpyDb","ct":"r0KYEdS9gIGJnbgAdEGWmE06A9bpCKA"},{"t":"1e7caec3","n":"adriano","iv":"l9rE5jo4AafMVFoH","ct":"SM9Y6WR7udq1db0tqqyDS_K-_Q"},{"t":"d31cf5d0","n":"fernando","iv":"AY6uu3lSae71XWmI","ct":"djuu3-qwDV3-IeIZEI3nryupXchzRw"},{"t":"129672f2","n":"giovanna","iv":"3vf9HJ9uBYYBR7Hj","ct":"XvK4GjsNitV_HSI1uJt51zuNTFEnSag"},{"t":"a6909f4c","n":"luis","iv":"7fO5TiA-mUxpWUDL","ct":"jcqB4aUvHYgu9l_3TNmloHghGFA6xQ"},{"t":"f5819dc1","n":"claudia","iv":"AUgixSiezhOy59Uo","ct":"VAEDk7yEok7gSP1U1v3aPSE-yMw"}];
 
 // snowflakes
 (function(){
@@ -136,47 +130,37 @@ const DATA = [{"n": "rafael", "salt": "Py8xN/Vur+5CxL1YCfw8gQ==", "iv": "CEvp+y9
   }
 })();
 
-// link individual: ?p=<código> identifica a pessoa
-(function(){
-  const p=(new URLSearchParams(location.search).get('p')||'').trim();
-  if(!p) return;
-  const e=DATA.find(x=>x.t===p);
-  if(!e){
-    document.getElementById('err').textContent='Link inválido. Pede o link certinho pro organizador 🙂';
-    return;
-  }
-  document.getElementById('hello').textContent='Oi, '+e.n.replace(/\b\w/g,c=>c.toUpperCase())+'! 🎅';
-  document.getElementById('hello').style.display='block';
-  document.getElementById('namefield').style.display='none';
-  document.getElementById('name').value=e.n;
-  document.getElementById('pin').focus();
-})();
-
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
-const b64d = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+const b64u = b => Uint8Array.from(atob(b.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+
+let ENTRY=null, KEY=null;
+(async function(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const dot=h.indexOf('.');
+  const err=document.getElementById('err');
+  if(dot<1){ err.textContent='Esse link tá incompleto. Pede o link certinho pra quem organizou 🙂'; document.getElementById('openbtn').style.display='none'; return; }
+  const tok=h.slice(0,dot), kb=h.slice(dot+1);
+  ENTRY=DATA.find(x=>x.t===tok);
+  if(!ENTRY){ err.textContent='Link inválido. Pede o link certinho pra quem organizou 🙂'; document.getElementById('openbtn').style.display='none'; return; }
+  try{
+    KEY=await crypto.subtle.importKey('raw', b64u(kb), {name:'AES-GCM'}, false, ['decrypt']);
+  }catch(_){ err.textContent='Link inválido. Pede o link certinho pra quem organizou 🙂'; document.getElementById('openbtn').style.display='none'; return; }
+  document.getElementById('hello').textContent='Oi, '+ENTRY.n.replace(/\b\w/g,c=>c.toUpperCase())+'! 🎅';
+})();
 
 async function revelar(){
   const err=document.getElementById('err');
   err.textContent='';
-  const name=document.getElementById('name').value;
-  const pin=document.getElementById('pin').value.trim();
-  const e = DATA.find(x=>norm(x.n)===norm(name));
-  if(!e){ err.textContent='Nome não encontrado. Escreve igualzinho tá na lista 🙂'; return; }
-  if(!/^\d{6}$/.test(pin)){ err.textContent='A senha tem 6 dígitos.'; return; }
   try{
-    const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(e.n)+':'+pin),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(e.salt),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(e.iv)},key,b64d(e.ct));
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(ENTRY.iv)},KEY,b64u(ENTRY.ct));
     const nome=new TextDecoder().decode(pt);
     document.getElementById('form').style.display='none';
     document.getElementById('result').textContent=nome.replace(/\b\w/g,c=>c.toUpperCase());
     document.getElementById('reveal').classList.add('show');
   }catch(_){
-    err.textContent='Senha incorreta. Confere aí 👀';
+    err.textContent='Esse link não abriu. Pede de novo pra quem organizou 🙂';
   }
 }
-document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')revelar()});
-document.getElementById('name').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('pin').focus()});
 </script>
 </body>
 </html>
